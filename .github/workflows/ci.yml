@@ -121,6 +121,9 @@ jobs:
           npm pkg set repository.type=git
           npm pkg set repository.url="git+https://github.com/xprnvd/pi-seamless-copy.git"
           npm pkg delete repository.directory || true
+          # Upstream declares bugs as a plain URL string, and npm pkg refuses
+          # to set bugs.url on a string. Delete it first so the set below works.
+          npm pkg delete bugs || true
           # The package page must not send readers to the upstream project's
           # pages. This is the fork pd publishes from.
           npm pkg set homepage="https://github.com/xprnvd/pi-seamless-copy"

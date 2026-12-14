@@ -27,7 +27,7 @@ jobs:
        github.event_name == 'workflow_dispatch' ||
        github.event_name == 'schedule' ||
        startsWith(github.ref, 'refs/tags/v')) &&
-      github.repository == 'xprnvd/pi-seamless-copy'
+      github.repository == 'xprnvd-pi/pi-seamless-copy'
     runs-on: ubuntu-latest
     # The daily dispatch and a manual dispatch must not publish at the same
     # time. The version check below is a check-then-act, so two overlapping
@@ -119,15 +119,15 @@ jobs:
           scope="${PD_SCOPE:-@xprnvd}"
           npm pkg set name="${scope}/pi-seamless-copy"
           npm pkg set repository.type=git
-          npm pkg set repository.url="git+https://github.com/xprnvd/pi-seamless-copy.git"
+          npm pkg set repository.url="git+https://github.com/xprnvd-pi/pi-seamless-copy.git"
           npm pkg delete repository.directory || true
           # Upstream declares bugs as a plain URL string, and npm pkg refuses
           # to set bugs.url on a string. Delete it first so the set below works.
           npm pkg delete bugs || true
           # The package page must not send readers to the upstream project's
           # pages. This is the fork pd publishes from.
-          npm pkg set homepage="https://github.com/xprnvd/pi-seamless-copy"
-          npm pkg set bugs.url="https://github.com/xprnvd/pi-seamless-copy/issues"
+          npm pkg set homepage="https://github.com/xprnvd-pi/pi-seamless-copy"
+          npm pkg set bugs.url="https://github.com/xprnvd-pi/pi-seamless-copy/issues"
       # Trusted publishing generates the provenance attestation on its own;
       # --provenance keeps it explicit, so a broken attestation fails the
       # publish instead of shipping a package without one.
